@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "B=C\\cup 3C\\cup 9C",
+      "id": "source-claim",
+      "lean_fragment": "∀ (m : ℕ) [NeZero m] (A : Finset (ZMod m)), ProjectiveCubeFree A →\n    ¬ ∃ x : ZMod m, ∀ b ∈ CubeMultiplierSet, CubeGoodTriple A ((b : ZMod m) * x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-81fa49d1c3101f5c8f6fed1b7a1da3d24f5557fe",
+  "reading": {
+    "en": {
+      "contribution": "The obstruction provides the finite multiplier input to the proof of the uniform gap.",
+      "credit": "Žarko Ranđelović, Sets without projective cubes in cyclic groups, November 2026 arXiv edition, Section 3, page 5, Lemma 4.",
+      "motivation": "The obstruction provides the finite multiplier input to the proof of the uniform gap.",
+      "statement": "Let $C=\\{1,2,3,4,5,7,9\\}$ and $B=C\\cup3C\\cup9C$. For any projective three-cube-free set in a positive cyclic modulus, there is no residue $x$ for which every ordered triple $(bx,2bx,3bx)$ with $b\\in B$ has exactly two entries in the set.",
+      "title": "A finite obstruction for dense diagonal cube patterns"
+    },
+    "zh": {
+      "contribution": "将该出处的完整命题写成闭合的 Lean 命题。",
+      "credit": "Žarko Ranđelović，《循环群中不含射影立方体的集合》，二零二六年十一月预印本第一版。Section 3, page 5, Lemma 4。",
+      "motivation": "对《高密度对角立方体模式的有限障碍》作独立核验。",
+      "statement": "设 $C=\\{1,2,3,4,5,7,9\\}$ 且 $B=C\\cup3C\\cup9C$。在正模数的循环群中，对不含三维射影立方体的集合，不存在剩余类 $x$，使得每个 $b\\in B$ 的有序三元组 $(bx,2bx,3bx)$ 恰有两项在该集合中。",
+      "title": "高密度对角立方体模式的有限障碍"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192729-30B9-CubeFreeFiniteMultiplierObstruction",
+  "review_scope": {
+    "boundary_cases": "At modulus one the only cube-free subset is empty. Taking the zero residue cannot make any triple good.",
+    "correspondence": {
+      "conclusion": "The closed proposition states the full claimed bound or statement for all the source parameters.",
+      "correspondence": "The good-triple condition counts multiplicity through an ordered list of three residues. The multiplier collection is a set and does not double count repetitions in its three defining parts.",
+      "definitions": "A projective cube consists of all nonempty sums of three generators. The generators may repeat. Count positions in an ordered triple even when their values coincide.",
+      "hypotheses": "The quantified restrictions on the input agree with the arithmetic setting in the fixed edition.",
+      "reviewer": "site-review-EFIiFzRgavqAzCVoSocpTvMbxqBcsvnIlZ33ssz12_Y",
+      "scope": "The obstruction provides the finite multiplier input to the proof of the uniform gap.",
+      "source_statement": "The point quotation is from Section 3, page 5, Lemma 4 of the cited edition."
+    },
+    "dependencies": "The frozen statement uses the finite set, number theoretic and ordered field definitions from Mathlib.",
+    "domains": "The good-triple condition counts multiplicity through an ordered list of three residues. The multiplier collection is a set and does not double count repetitions in its three defining parts.",
+    "nonvacuity": "The empty set avoids all cubes. In a nontrivial group, a set with a single element of order at least four also avoids the full projective cube.",
+    "preparer": "site-publication-81fa49d1c3101f5c8f6fed1b7a1da3d24f5557fe",
+    "reviewer": "site-review-EFIiFzRgavqAzCVoSocpTvMbxqBcsvnIlZ33ssz12_Y",
+    "source_sha256": "546329856b2ca27ddefce37cf2ade986128e18288546217fc0dcf83e0bbe0397",
+    "target_digest": "a55d1fdd9bd38b069d0cae370610dbc3508784622ee7393af6b2987d9678e71e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Žarko Ranđelović"
+    ],
+    "locator": "Section 3, page 5, Lemma 4",
+    "path": "README.md",
+    "prior_credit": "Žarko Ranđelović states and proves this result in the cited edition at Section 3, page 5, Lemma 4.",
+    "revision": "81fa49d1c3101f5c8f6fed1b7a1da3d24f5557fe",
+    "sha256": "546329856b2ca27ddefce37cf2ade986128e18288546217fc0dcf83e0bbe0397"
+  },
+  "source_digest": "546329856b2ca27ddefce37cf2ade986128e18288546217fc0dcf83e0bbe0397",
+  "sources": {
+    "README.md": {
+      "sha256": "546329856b2ca27ddefce37cf2ade986128e18288546217fc0dcf83e0bbe0397"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ProjectiveCubeFree {G : Type} [AddCommMonoid G] (A : Finset G) : Prop :=\n  ¬ ∃ x y z : G, x ∈ A ∧ y ∈ A ∧ z ∈ A ∧ x + y ∈ A ∧ x + z ∈ A ∧\n    y + z ∈ A ∧ x + y + z ∈ A\n\ndef CubeGoodTriple {m : ℕ} (A : Finset (ZMod m)) (x : ZMod m) : Prop := by\n  classical\n  exact ([x, 2 * x, 3 * x].filter fun y => y ∈ A).length = 2\n\ndef CubeMultiplierSet : Finset ℕ :=\n  let C : Finset ℕ := {1, 2, 3, 4, 5, 7, 9}\n  C ∪ C.image (3 * ·) ∪ C.image (9 * ·)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) [NeZero m] (A : Finset (ZMod m)), ProjectiveCubeFree A →\n    ¬ ∃ x : ZMod m, ∀ b ∈ CubeMultiplierSet, CubeGoodTriple A ((b : ZMod m) * x)\n",
+    "state": "preparing",
+    "target_digest": "a55d1fdd9bd38b069d0cae370610dbc3508784622ee7393af6b2987d9678e71e"
+  },
+  "target_id": "proposition"
+}

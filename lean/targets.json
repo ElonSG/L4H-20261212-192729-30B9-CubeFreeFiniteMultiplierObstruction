@@ -24,6 +24,30 @@
           "value": "本题对应原文陈述《高密度对角立方体模式的有限障碍》，给出可独立核验的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "At modulus one the only cube-free subset is empty. Taking the zero residue cannot make any triple good.",
+        "correspondence": {
+          "conclusion": "The closed proposition states the full claimed bound or statement for all the source parameters.",
+          "correspondence": "The good-triple condition counts multiplicity through an ordered list of three residues. The multiplier collection is a set and does not double count repetitions in its three defining parts.",
+          "definitions": "A projective cube consists of all nonempty sums of three generators. The generators may repeat. Count positions in an ordered triple even when their values coincide.",
+          "hypotheses": "The quantified restrictions on the input agree with the arithmetic setting in the fixed edition.",
+          "reviewer": "site-review-EFIiFzRgavqAzCVoSocpTvMbxqBcsvnIlZ33ssz12_Y",
+          "scope": "The obstruction provides the finite multiplier input to the proof of the uniform gap.",
+          "source_statement": "The point quotation is from Section 3, page 5, Lemma 4 of the cited edition."
+        },
+        "dependencies": "The frozen statement uses the finite set, number theoretic and ordered field definitions from Mathlib.",
+        "domains": "The good-triple condition counts multiplicity through an ordered list of three residues. The multiplier collection is a set and does not double count repetitions in its three defining parts.",
+        "evidence": {
+          "audit_sha256": "915fa4c7720c659efce8155ba8e6aaed495b45b07aff8ef7103644081b20c8bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f1fd96f2b2a323a9e7dfcf2c4ec09cf578db5de10e5b08a479840444f0bdd52a"
+        },
+        "nonvacuity": "The empty set avoids all cubes. In a nontrivial group, a set with a single element of order at least four also avoids the full projective cube.",
+        "preparer": "site-publication-81fa49d1c3101f5c8f6fed1b7a1da3d24f5557fe",
+        "reviewer": "site-review-EFIiFzRgavqAzCVoSocpTvMbxqBcsvnIlZ33ssz12_Y",
+        "source_sha256": "546329856b2ca27ddefce37cf2ade986128e18288546217fc0dcf83e0bbe0397",
+        "target_digest": "a55d1fdd9bd38b069d0cae370610dbc3508784622ee7393af6b2987d9678e71e"
+      },
       "source": {
         "authors": [
           "Žarko Ranđelović"
@@ -34,7 +58,7 @@
         "revision": "81fa49d1c3101f5c8f6fed1b7a1da3d24f5557fe",
         "sha256": "546329856b2ca27ddefce37cf2ade986128e18288546217fc0dcf83e0bbe0397"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a55d1fdd9bd38b069d0cae370610dbc3508784622ee7393af6b2987d9678e71e"
     }
   }

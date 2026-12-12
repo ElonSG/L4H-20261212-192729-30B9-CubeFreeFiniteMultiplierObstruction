@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the zero residue the three entries coincide and cannot have exactly two memberships. Duplicates in the multiplier union do not change the universal test.",
+      "clause": "source-claim",
+      "conclusion": "The successive forced entries using the listed multipliers eventually give a forbidden cube with two equal generators and one additional generator.",
+      "definitions": "A good triple counts exactly two positions from the ordered list of a residue, its double and its triple. The multiplier set is a finite union of three dilates.",
+      "dependencies": "The frozen target uses a finite multiplier set and list filtering so repeated triple entries are counted as the proof counts them.",
+      "hypotheses": "Cube-freeness is the only set condition. The proof does not assume units, distinct test entries or coprimality of the whole group order with three.",
+      "nonvacuity": "The multiplier set includes one, three and nine, allowing the first forced choice even when different multiples coincide in a small group.",
+      "quantifiers": "The claim ranges over every positive cyclic group order, every cube-free set and every candidate residue for the multiplier test.",
+      "scope_and_credit": "Lemma 4 states the finite obstruction on page five. The later probability estimate uses it as a separate input.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1fd96f2b2a323a9e7dfcf2c4ec09cf578db5de10e5b08a479840444f0bdd52a",
+  "repository": "lean4human/L4H-20261212-192729-30B9-CubeFreeFiniteMultiplierObstruction",
+  "reviewer_operation": "site-review-EFIiFzRgavqAzCVoSocpTvMbxqBcsvnIlZ33ssz12_Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The claim ranges over every positive cyclic group order, every cube-free set and every candidate residue for the multiplier test. A good triple counts exactly two positions from the ordered list of a residue, its double and its triple. The multiplier set is a finite union of three dilates. Cube-freeness is the only set condition. The proof does not assume units, distinct test entries or coprimality of the whole group order with three. The successive forced entries using the listed multipliers eventually give a forbidden cube with two equal generators and one additional generator. At the zero residue the three entries coincide and cannot have exactly two memberships. Duplicates in the multiplier union do not change the universal test. The multiplier set includes one, three and nine, allowing the first forced choice even when different multiples coincide in a small group. The frozen target uses a finite multiplier set and list filtering so repeated triple entries are counted as the proof counts them. Lemma 4 states the finite obstruction on page five. The later probability estimate uses it as a separate input.",
+  "source_digest": "546329856b2ca27ddefce37cf2ade986128e18288546217fc0dcf83e0bbe0397",
+  "target_id": "proposition"
+}
